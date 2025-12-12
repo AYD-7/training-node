@@ -59,14 +59,35 @@ const fileData = fs.readdir("./", (err, data) => {
 // HTTP core module
 const http = require("node:http");
 
+
 const server = http.createServer((req, res) => {
-    res.write("Hello World!"); // Response sent to the front end
+    // Conditional statement to check for route
+    if (req.url === "/"){       
+        res.write("Hello World!"); // Response sent to the front end
+    } else if (req.url === "/about"){
+        res.write("This is the about route!")
+        
+        
+    } else {
+        res.write("Route not found!");
+    }
     res.end(); // Ending response here
 })
 
 server.listen(5000, () => {
     console.log("Server running at port 5000");
 })
+
+const newHttp = require("node:http");
+
+const newServer = newHttp.createServer((req, res) => {
+    if (req.url === "/services" || req.url === "/service"){
+        res.write("Welcome to services page");
+    }
+
+    res.end();
+});
+
 
 
 
